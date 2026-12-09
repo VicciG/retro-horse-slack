@@ -1,0 +1,26 @@
+import { createPrepareView } from '../../lib/retro-views.js';
+
+const retroCommandCallback = async ({ ack, body, client, respond, logger }) => {
+  try {
+    await ack();
+
+    const [subcommand = 'prepare'] = (body.text ?? '').trim().toLowerCase().split(/\s+/);
+
+    if (subcommand !== 'prepare') {
+      await respond({
+        response_type: 'ephemeral',
+        text: 'Use `/retro prepare` to prepare a retrospective.',
+      });
+      return;
+    }
+
+    await client.views.open({
+      trigger_id: body.trigger_id,
+      view: createPrepareView({ initialChannel: body.channel_id }),
+    });
+  } catch (error) {
+    logger.error(error);
+  }
+};
+
+export { retroCommandCallback };
