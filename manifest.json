@@ -18,7 +18,7 @@
   },
   "oauth_config": {
     "scopes": {
-      "bot": ["chat:write", "commands", "canvases:write", "canvases:read", "files:write"]
+      "bot": ["chat:write", "commands", "canvases:write", "canvases:read", "files:read", "files:write"]
     },
     "pkce_enabled": false
   },

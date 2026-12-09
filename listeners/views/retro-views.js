@@ -1,4 +1,4 @@
-import { createTeamCanvas } from '../../lib/canvas-client.js';
+import { findOrCreateTeamCanvas } from '../../lib/canvas-client.js';
 import { createRetroAnnouncement } from '../../lib/retro-messages.js';
 import { getStyle, getTheme } from '../../lib/retro-options.js';
 import { PREPARE_VIEW_ID, SUBMIT_CARD_VIEW_ID } from '../../lib/retro-views.js';
@@ -43,7 +43,8 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
     const date = getInputValue(body.view, 'retro_date');
     const style = getSelectedValue(body.view, 'retro_style');
     const theme = getSelectedValue(body.view, 'retro_theme');
-    const canvasAction = getSelectedValue(body.view, 'retro_canvas');
+    const metadata = JSON.parse(body.view.private_metadata ?? '{}');
+    const teamId = body.team?.id ?? body.team_id ?? metadata.sourceTeamId;
     const styleDefinition = getStyle(style);
     const themeDefinition = getTheme(theme);
 
@@ -51,36 +52,21 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
       throw new Error('Retro configuration contains an unsupported option');
     }
 
-    let teamCanvas = await retroApi.findTeamCanvas(channelId);
-
-    if (!teamCanvas && canvasAction === 'create-if-missing') {
-      const canvasId = await createTeamCanvas({
-        client,
-        channelId,
-        title: 'Team retrospectives',
-      });
-      teamCanvas = await retroApi.registerTeamCanvas({
-        channelId,
-        canvasId,
-        createdBy: body.user.id,
-      });
+    if (!teamId) {
+      throw new Error('Slack did not provide a workspace ID for retro preparation');
     }
 
-    if (!teamCanvas?.canvasId) {
-      await notifyUserEphemerally({
-        client,
-        channelId,
-        logger,
-        userId: body.user.id,
-        text: 'This channel has no team Canvas. Run `/retro prepare` again and allow Canvas creation.',
-      });
-      return;
-    }
+    const canvasId = await findOrCreateTeamCanvas({
+      client,
+      channelId,
+      teamId,
+      title: 'Team retrospectives',
+    });
 
     const retro = await retroApi.createRetro({
-      teamId: body.team.id,
+      teamId,
       channelId,
-      canvasId: teamCanvas.canvasId,
+      canvasId,
       date,
       style,
       theme,
@@ -99,6 +85,7 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
         date,
         theme: themeDefinition.label,
         style: styleDefinition.label,
+        styleValue: style,
       }),
     });
   } catch (error) {

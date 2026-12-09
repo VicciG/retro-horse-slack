@@ -2,14 +2,14 @@ import assert from 'node:assert';
 import { beforeEach, describe, it, mock } from 'node:test';
 import { prepareRetroViewCallback, submitCardViewCallback } from '../../../listeners/views/retro-views.js';
 
-const prepareView = (canvasAction = 'create-if-missing') => ({
+const prepareView = (teamId = 'T123') => ({
+  private_metadata: JSON.stringify({ sourceTeamId: teamId }),
   state: {
     values: {
       retro_channel: { value: { selected_conversation: 'C123' } },
       retro_date: { value: { selected_date: '2026-12-18' } },
       retro_style: { value: { selected_option: { value: 'liked-learned-lacked' } } },
       retro_theme: { value: { selected_option: { value: 'christmas' } } },
-      retro_canvas: { value: { selected_option: { value: canvasAction } } },
     },
   },
 });
@@ -26,6 +26,9 @@ describe('retro view callbacks', () => {
         postMessage: mock.fn(),
         postEphemeral: mock.fn(),
       },
+      files: {
+        list: mock.fn(async () => ({ ok: true, files: [] })),
+      },
       canvases: {
         create: mock.fn(async () => ({ ok: true, canvas_id: 'F123' })),
       },
@@ -35,9 +38,12 @@ describe('retro view callbacks', () => {
 
   it('reuses an existing Canvas when preparing a retro', async () => {
     const retroApi = {
-      findTeamCanvas: mock.fn(async () => ({ canvasId: 'F123' })),
       createRetro: mock.fn(async () => ({ id: 'retro-1' })),
     };
+    fakeClient.files.list = mock.fn(async () => ({
+      ok: true,
+      files: [{ id: 'F123', title: 'Team retrospectives' }],
+    }));
 
     await prepareRetroViewCallback({
       ack: fakeAck,
@@ -47,16 +53,33 @@ describe('retro view callbacks', () => {
       retroApi,
     });
 
-    assert.equal(retroApi.findTeamCanvas.mock.callCount(), 1);
     assert.equal(fakeClient.canvases.create.mock.callCount(), 0);
     assert.equal(fakeClient.chat.postMessage.mock.callCount(), 1);
     assert.equal(retroApi.createRetro.mock.calls[0].arguments[0].canvasId, 'F123');
   });
 
-  it('creates and registers a Canvas when the channel has none', async () => {
+  it('uses the team stored in modal metadata for org-installed submissions', async () => {
     const retroApi = {
-      findTeamCanvas: mock.fn(async () => null),
-      registerTeamCanvas: mock.fn(async () => ({ canvasId: 'F123' })),
+      createRetro: mock.fn(async () => ({ id: 'retro-1' })),
+    };
+    fakeClient.files.list = mock.fn(async () => ({
+      ok: true,
+      files: [{ id: 'F123', title: 'Team retrospectives' }],
+    }));
+
+    await prepareRetroViewCallback({
+      ack: fakeAck,
+      body: { team: null, user: { id: 'U123' }, view: prepareView('T123') },
+      client: fakeClient,
+      logger: fakeLogger,
+      retroApi,
+    });
+
+    assert.equal(retroApi.createRetro.mock.calls[0].arguments[0].teamId, 'T123');
+  });
+
+  it('creates a Canvas when the channel has none', async () => {
+    const retroApi = {
       createRetro: mock.fn(async () => ({ id: 'retro-1' })),
     };
 
@@ -69,8 +92,7 @@ describe('retro view callbacks', () => {
     });
 
     assert.equal(fakeClient.canvases.create.mock.callCount(), 1);
-    assert.equal(retroApi.registerTeamCanvas.mock.callCount(), 1);
-    assert.equal(retroApi.registerTeamCanvas.mock.calls[0].arguments[0].canvasId, 'F123');
+    assert.equal(retroApi.createRetro.mock.calls[0].arguments[0].canvasId, 'F123');
   });
 
   it('submits a card anonymously', async () => {
@@ -120,9 +142,7 @@ describe('retro view callbacks', () => {
     fakeClient.chat.postEphemeral = mock.fn(async () => {
       throw slackError;
     });
-    const retroApi = {
-      findTeamCanvas: mock.fn(async () => null),
-    };
+    const retroApi = {};
 
     await prepareRetroViewCallback({
       ack: fakeAck,

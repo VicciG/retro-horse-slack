@@ -156,8 +156,8 @@ reuse that Canvas, with each export adding a new results and actions section.
 The first workflow supports:
 
 1. `/retro prepare` opens a form for the team channel, date, style, theme, and
-   Canvas handling.
-2. The app creates or reuses the team's Canvas.
+   Canvas is detected automatically.
+2. The app finds the channel's team Canvas or creates it when none exists.
 3. The app posts a card-submission message to the channel.
 4. Team members submit anonymous cards through Slack modals.
 5. A team member starts the retro and opens the separate web application.
@@ -181,8 +181,6 @@ RETRO_INTERNAL_API_PORT=3001
 The Slack app expects the backend to provide these operations:
 
 ```text
-GET  /team-channels/{channelId}/canvas
-POST /team-channels/{channelId}/canvas
 POST /retros
 POST /retros/{retroId}/cards
 POST /retros/{retroId}/session
@@ -190,14 +188,9 @@ GET  /retros/{retroId}/export
 POST /retros/{retroId}/export-failure
 ```
 
-Expected response shapes are:
-
-```json
-{
-  "canvasId": "F123",
-  "channelId": "C123"
-}
-```
+The Slack app finds or creates the channel Canvas through Slack. The backend
+does not need a separate channel-to-Canvas mapping endpoint, but it must store
+the `canvasId` included in the `POST /retros` request for later export.
 
 ```json
 {

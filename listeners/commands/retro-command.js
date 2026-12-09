@@ -16,7 +16,10 @@ const retroCommandCallback = async ({ ack, body, client, respond, logger }) => {
 
     await client.views.open({
       trigger_id: body.trigger_id,
-      view: createPrepareView({ initialChannel: body.channel_id }),
+      view: createPrepareView({
+        initialChannel: body.channel_id,
+        initialTeam: body.team_id,
+      }),
     });
   } catch (error) {
     logger.error(error);

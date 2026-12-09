@@ -30,15 +30,6 @@ describe('retro API client', () => {
     assert.equal(calls[0].options.body, JSON.stringify({ channelId: 'C123' }));
   });
 
-  it('returns no Canvas for a not-found mapping', async () => {
-    const client = createRetroApiClient({
-      baseUrl: 'https://retro.example.test',
-      fetchImplementation: async () => response(404, { error: 'not_found' }),
-    });
-
-    assert.equal(await client.findTeamCanvas('C123'), null);
-  });
-
   it('raises an error for failed backend requests', async () => {
     const client = createRetroApiClient({
       baseUrl: 'https://retro.example.test',

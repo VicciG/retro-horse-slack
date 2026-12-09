@@ -4,12 +4,13 @@ import { createPrepareView, createSubmitCardView } from '../../lib/retro-views.j
 
 describe('retro views', () => {
   it('creates a prepare view for the current channel', () => {
-    const view = createPrepareView({ initialChannel: 'C123' });
+    const view = createPrepareView({ initialChannel: 'C123', initialTeam: 'T123' });
 
     assert.equal(view.callback_id, 'retro_prepare_view');
     assert.equal(view.blocks[0].element.initial_conversation, 'C123');
     assert.equal(view.blocks[2].element.initial_option.value, 'liked-learned-lacked');
-    assert.equal(view.blocks[4].element.initial_option.value, 'create-if-missing');
+    assert.equal(view.blocks.length, 4);
+    assert.equal(JSON.parse(view.private_metadata).sourceTeamId, 'T123');
   });
 
   it('creates card categories for the selected style', () => {
@@ -24,5 +25,18 @@ describe('retro views', () => {
       ['liked', 'learned', 'lacked'],
     );
     assert.equal(JSON.parse(view.private_metadata).retroId, 'retro-1');
+  });
+
+  it('supports the displayed style label in existing action metadata', () => {
+    const view = createSubmitCardView({
+      retroId: 'retro-1',
+      channelId: 'C123',
+      style: 'Liked / Learned / Lacked',
+    });
+
+    assert.deepEqual(
+      view.blocks[0].element.options.map((option) => option.value),
+      ['liked', 'learned', 'lacked'],
+    );
   });
 });
