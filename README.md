@@ -153,6 +153,10 @@ npm test
 RetroBot uses one Canvas for each team's Slack channel. Multiple retros can
 reuse that Canvas, with each export adding a new results and actions section.
 
+The local Slack CLI app uses `/retro-dev` to avoid competing with the deployed
+production app, which uses `/retro`. Do not sync the local manifest to the
+deployed app.
+
 The first workflow supports:
 
 1. `/retro prepare` opens a form for the team channel, date, style, theme, and

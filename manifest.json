@@ -10,7 +10,7 @@
     "shortcuts": [],
     "slash_commands": [
       {
-        "command": "/retro",
+        "command": "/retro-dev",
         "description": "Prepare a team retrospective",
         "should_escape": false
       }
