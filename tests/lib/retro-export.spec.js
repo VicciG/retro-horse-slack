@@ -19,9 +19,12 @@ describe('retro export', () => {
     });
 
     assert.match(markdown, /### Liked/);
+    assert.match(markdown, /^## Retro 2026-12-18$/m);
     assert.match(markdown, /Helpful pairing/);
     assert.match(markdown, /- \[ \] Schedule planning time/);
     assert.doesNotMatch(markdown, /submittedBy|author/);
+    assert.doesNotMatch(markdown, /retro-1/);
+    assert.doesNotMatch(markdown, /<!-- retro-export -->/);
   });
 
   it('rejects incomplete export data', () => {

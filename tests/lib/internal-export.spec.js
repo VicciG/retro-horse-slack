@@ -39,6 +39,7 @@ describe('retro export integration', () => {
 
     assert.deepEqual(result, { status: 'exported' });
     assert.equal(client.canvases.edit.mock.callCount(), 1);
+    assert.equal(client.canvases.sections.lookup.mock.calls[0].arguments[0].criteria.contains_text, 'Retro 2026-12-18');
     assert.equal(client.files.getUploadURLExternal.mock.callCount(), 0);
   });
 
