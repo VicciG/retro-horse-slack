@@ -52,4 +52,17 @@ describe('retro views', () => {
       ['more-of', 'keep-doing', 'start-doing', 'stop-doing', 'less-of'],
     );
   });
+
+  it('creates card categories for the What Went Well style', () => {
+    const view = createSubmitCardView({
+      retroId: 'retro-1',
+      channelId: 'C123',
+      style: 'what-went-well',
+    });
+
+    assert.deepEqual(
+      view.blocks[0].element.options.map((option) => option.value),
+      ['went-well', 'not-so-well', 'blockers', 'wished-we-had', 'shout-outs'],
+    );
+  });
 });

@@ -169,7 +169,8 @@ The first workflow supports:
 7. If Canvas export fails, the app uploads a downloadable Markdown export.
 
 Supported styles are `Liked, Learned, Lacked, Longed for`, `Start, Stop,
-Continue`, and `Starfish`. The first supported theme is `Christmas`.
+Continue`, `Starfish`, and `What Went Well`. The first supported theme is
+`Christmas`.
 
 ### Backend contract
 
