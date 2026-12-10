@@ -1,8 +1,20 @@
 import assert from 'node:assert';
 import { describe, it, mock } from 'node:test';
-import { findOrCreateTeamCanvas } from '../../lib/canvas-client.js';
+import { createInitialCanvasContent, findOrCreateTeamCanvas } from '../../lib/canvas-client.js';
 
 describe('Canvas client', () => {
+  it('creates initial content with retrospective guidance', () => {
+    const { markdown } = createInitialCanvasContent();
+
+    assert.match(markdown, /shared space for your team's retrospectives/);
+    assert.match(markdown, /`\/retro prepare`/);
+    assert.match(markdown, /anonymous cards/);
+    assert.match(markdown, /\*\*Begin retro\*\*/);
+    assert.match(markdown, /\*\*Open retro\*\*/);
+    assert.match(markdown, /## Completed retrospectives/);
+    assert.match(markdown, /## Actions/);
+  });
+
   it('reuses the matching Canvas in a channel', async () => {
     const client = {
       files: {
@@ -48,6 +60,7 @@ describe('Canvas client', () => {
 
     assert.equal(canvasId, 'F123');
     assert.equal(client.canvases.create.mock.callCount(), 1);
+    assert.deepEqual(client.canvases.create.mock.calls[0].arguments[0].document_content, createInitialCanvasContent());
   });
 
   it('explains when RetroBot is not in the channel', async () => {
