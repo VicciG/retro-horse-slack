@@ -188,6 +188,10 @@ the Railway service as well as in a local `.env` file; local environment files
 are not included in a deployment. If it is missing, the Slack app remains
 responsive but cannot prepare or export a retro.
 
+`RETRO_INTERNAL_API_PORT` is optional. Railway provides `PORT`, which takes
+precedence for the internal API. Use `RETRO_INTERNAL_API_PORT` for local
+development when `PORT` is not set.
+
 The Slack app expects the backend to provide these operations:
 
 ```text

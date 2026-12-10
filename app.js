@@ -29,15 +29,16 @@ registerListeners(app, { retroApi });
     app.logger.info('⚡️ Bolt app is running!');
 
     if (process.env.RETRO_INTERNAL_API_TOKEN) {
+      const internalApiPort = Number(process.env.PORT ?? process.env.RETRO_INTERNAL_API_PORT ?? 3001);
       const internalServer = createInternalServer({
         client: app.client,
         logger: app.logger,
         retroApi,
         token: process.env.RETRO_INTERNAL_API_TOKEN,
-        port: Number(process.env.RETRO_INTERNAL_API_PORT ?? 3001),
+        port: internalApiPort,
       });
       await internalServer.listen();
-      app.logger.info(`Retro internal API is running on port ${process.env.RETRO_INTERNAL_API_PORT ?? 3001}`);
+      app.logger.info(`Retro internal API is running on port ${internalApiPort}`);
     }
   } catch (error) {
     app.logger.error('Failed to start the app', error);

@@ -32,6 +32,7 @@ describe('internal export server', () => {
 
     await server.listen();
     const port = server.address().port;
+    assert.equal(server.address().address, '0.0.0.0');
 
     try {
       const unauthorised = await fetch(`http://localhost:${port}/internal/retros/retro-1/export`, {
