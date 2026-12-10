@@ -7,7 +7,7 @@ describe('Canvas client', () => {
     const { markdown } = createInitialCanvasContent();
 
     assert.match(markdown, /shared space for your team's retrospectives/);
-    assert.match(markdown, /`\/retro prepare`/);
+    assert.match(markdown, /`\/retro mount your horse`/);
     assert.match(markdown, /anonymous cards/);
     assert.match(markdown, /\*\*Begin retro\*\*/);
     assert.match(markdown, /\*\*Open retro\*\*/);
@@ -63,7 +63,7 @@ describe('Canvas client', () => {
     assert.deepEqual(client.canvases.create.mock.calls[0].arguments[0].document_content, createInitialCanvasContent());
   });
 
-  it('explains when RetroBot is not in the channel', async () => {
+  it('explains when RetroHorse is not in the channel', async () => {
     const error = new Error('not in channel');
     error.data = { error: 'not_in_channel' };
     const client = {
@@ -86,7 +86,7 @@ describe('Canvas client', () => {
           title: 'Team retrospectives',
         }),
       {
-        message: 'RetroBot must be invited to the selected channel before it can create a Canvas',
+        message: 'RetroHorse must be invited to the selected channel before it can join the ride',
       },
     );
   });

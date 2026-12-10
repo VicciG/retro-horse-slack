@@ -7,6 +7,9 @@ describe('retro views', () => {
     const view = createPrepareView({ initialChannel: 'C123', initialTeam: 'T123' });
 
     assert.equal(view.callback_id, 'retro_prepare_view');
+    assert.equal(view.title.text, 'Saddle up a retro');
+    assert.equal(view.submit.text, 'Saddle up');
+    assert.equal(view.blocks[0].hint.text, 'RetroHorse must be a member of this channel to join the ride.');
     assert.equal(view.blocks[0].element.initial_conversation, 'C123');
     assert.equal(view.blocks[2].element.initial_option.value, 'liked-learned-lacked-longed');
     assert.equal(view.blocks.length, 4);

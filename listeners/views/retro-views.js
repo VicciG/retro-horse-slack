@@ -39,7 +39,7 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
   let stage = 'acknowledging the modal';
 
   try {
-    logger.info?.('Received retro preparation submission');
+    logger.info?.('Received retro saddle-up submission');
     await ack();
 
     stage = 'reading submitted form values';
@@ -95,9 +95,9 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
         styleValue: style,
       }),
     });
-    logger.info?.(`Retro ${retro.id} prepared successfully`);
+    logger.info?.(`Retro ${retro.id} saddled up successfully`);
   } catch (error) {
-    logger.error?.(`Retro preparation failed during ${stage}`, error);
+    logger.error?.(`Retro saddle-up failed during ${stage}`, error);
     const channelId = body.view.state.values.retro_channel?.value?.selected_conversation;
     if (channelId) {
       await notifyUserEphemerally({
@@ -105,7 +105,7 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
         channelId,
         logger,
         userId: body.user.id,
-        text: 'The retro could not be prepared. Please try again.',
+        text: 'The retro could not be saddled up. Please try again.',
       });
     }
   }

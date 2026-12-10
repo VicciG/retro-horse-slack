@@ -1,17 +1,17 @@
 {
   "display_information": {
-    "name": "RetroBot"
+    "name": "RetroHorse"
   },
   "features": {
     "bot_user": {
-      "display_name": "RetroBot",
+      "display_name": "RetroHorse",
       "always_online": true
     },
     "shortcuts": [],
     "slash_commands": [
       {
         "command": "/retro-dev",
-        "description": "Prepare a team retrospective",
+        "description": "Saddle up a team retrospective",
         "should_escape": false
       }
     ]

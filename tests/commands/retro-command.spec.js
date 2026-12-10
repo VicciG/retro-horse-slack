@@ -14,7 +14,7 @@ it('stores the workspace ID in the preparation modal metadata', async () => {
     body: {
       channel_id: 'C123',
       team_id: 'T123',
-      text: 'prepare',
+      text: 'mount your horse',
       trigger_id: 'trigger-1',
     },
     client,

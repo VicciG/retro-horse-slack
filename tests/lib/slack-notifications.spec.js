@@ -18,7 +18,7 @@ describe('Slack notifications', () => {
       channelId: 'C123',
       client,
       logger,
-      text: 'Unable to prepare retro',
+      text: 'Unable to saddle up retro',
       userId: 'U123',
     });
 

@@ -47,7 +47,7 @@ const beginRetroActionCallback = async ({ ack, body, client, logger, retroApi })
       channel: body.channel.id,
       client,
       logger,
-      text: 'The retro could not be started. Please try again.',
+      text: 'The retro ride could not get underway. Please try again.',
       userId: body.user.id,
     });
   }

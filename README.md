@@ -148,9 +148,9 @@ npm run lint
 npm test
 ```
 
-## RetroBot workflow
+## RetroHorse workflow
 
-RetroBot uses one Canvas for each team's Slack channel. Multiple retros can
+RetroHorse uses one Canvas for each team's Slack channel. Multiple retros can
 reuse that Canvas, with each export adding a new results and actions section.
 
 The local Slack CLI app uses `/retro-dev` to avoid competing with the deployed
@@ -159,7 +159,7 @@ deployed app.
 
 The first workflow supports:
 
-1. `/retro prepare` opens a form for the team channel, date, style, theme, and
+1. `/retro mount your horse` opens a form for the team channel, date, style, theme, and
    Canvas is detected automatically.
 2. The app finds the channel's team Canvas or creates it when none exists.
 3. The app posts a card-submission message to the channel.
@@ -260,14 +260,14 @@ this route private and make it reachable only from the backend.
 
 ### Channel membership
 
-RetroBot must be invited to a team channel before that channel can use
-`/retro prepare`. Slack does not allow the bot to create a Canvas or post
+RetroHorse must be invited to a team channel before that channel can use
+`/retro mount your horse`. Slack does not allow the bot to create a Canvas or post
 messages in a channel where it is not a member.
 
 Invite the app in Slack with:
 
 ```text
-/invite @RetroBot
+/invite @RetroHorse
 ```
 
 ## Project Structure
