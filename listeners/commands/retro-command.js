@@ -7,9 +7,10 @@ const retroCommandCallback = async ({ ack, body, client, respond, logger }) => {
     const [subcommand = 'prepare'] = (body.text ?? '').trim().toLowerCase().split(/\s+/);
 
     if (subcommand !== 'prepare') {
+      const command = body.command ?? '/retro';
       await respond({
         response_type: 'ephemeral',
-        text: 'Use `/retro prepare` to prepare a retrospective.',
+        text: `Use ${command} prepare to prepare a retrospective.`,
       });
       return;
     }
