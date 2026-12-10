@@ -11,16 +11,14 @@ const response = (status, body) => ({
 });
 
 describe('retro API client', () => {
-  it('requires the backend URL when it is created', () => {
-    assert.throws(
-      () =>
-        createRetroApiClient({
-          baseUrl: '',
-        }),
-      {
-        message: 'RETRO_API_BASE_URL is required',
-      },
-    );
+  it('reports a missing backend URL when a request is made', async () => {
+    const client = createRetroApiClient({
+      baseUrl: '',
+    });
+
+    await assert.rejects(() => client.getExportData('retro-1'), {
+      message: 'RETRO_API_BASE_URL is not configured',
+    });
   });
 
   it('sends authenticated JSON requests', async () => {
