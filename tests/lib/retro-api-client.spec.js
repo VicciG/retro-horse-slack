@@ -11,6 +11,18 @@ const response = (status, body) => ({
 });
 
 describe('retro API client', () => {
+  it('requires the backend URL when it is created', () => {
+    assert.throws(
+      () =>
+        createRetroApiClient({
+          baseUrl: '',
+        }),
+      {
+        message: 'RETRO_API_BASE_URL is required',
+      },
+    );
+  });
+
   it('sends authenticated JSON requests', async () => {
     const calls = [];
     const client = createRetroApiClient({

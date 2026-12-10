@@ -178,6 +178,12 @@ RETRO_INTERNAL_API_TOKEN=YOUR_RETRO_INTERNAL_API_TOKEN
 RETRO_INTERNAL_API_PORT=3001
 ```
 
+`RETRO_API_BASE_URL` must be the reachable base URL of the deployed backend
+API. Do not use `localhost` for the Railway service. Set these variables on
+the Railway service as well as in a local `.env` file; local environment files
+are not included in a deployment. The Slack app fails at startup if
+`RETRO_API_BASE_URL` is missing.
+
 The Slack app expects the backend to provide these operations:
 
 ```text
