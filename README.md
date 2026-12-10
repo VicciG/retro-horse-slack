@@ -168,8 +168,8 @@ The first workflow supports:
 6. The separate backend asks the Slack app to export the results to the Canvas.
 7. If Canvas export fails, the app uploads a downloadable Markdown export.
 
-The first supported style is `Liked / Learned / Lacked` and the first supported
-theme is `Christmas`.
+Supported styles are `Liked, Learned, Lacked, Longed for`, `Start, Stop,
+Continue`, and `Starfish`. The first supported theme is `Christmas`.
 
 ### Backend contract
 

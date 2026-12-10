@@ -39,4 +39,17 @@ describe('retro views', () => {
       ['liked', 'learned', 'lacked', 'longed', 'shout-outs'],
     );
   });
+
+  it('creates card categories for the Starfish style', () => {
+    const view = createSubmitCardView({
+      retroId: 'retro-1',
+      channelId: 'C123',
+      style: 'starfish',
+    });
+
+    assert.deepEqual(
+      view.blocks[0].element.options.map((option) => option.value),
+      ['more-of', 'keep-doing', 'start-doing', 'stop-doing', 'less-of'],
+    );
+  });
 });
