@@ -36,9 +36,13 @@ const getInputValue = (view, blockId) => {
 };
 
 const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi }) => {
+  let stage = 'acknowledging the modal';
+
   try {
+    logger.info?.('Received retro preparation submission');
     await ack();
 
+    stage = 'reading submitted form values';
     const channelId = getSelectedConversation(body.view, 'retro_channel');
     const date = getInputValue(body.view, 'retro_date');
     const style = getSelectedValue(body.view, 'retro_style');
@@ -56,6 +60,7 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
       throw new Error('Slack did not provide a workspace ID for retro preparation');
     }
 
+    stage = 'finding or creating the team Canvas';
     const canvasId = await findOrCreateTeamCanvas({
       client,
       channelId,
@@ -63,6 +68,7 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
       title: 'Team retrospectives',
     });
 
+    stage = 'creating the retro in the backend';
     const retro = await retroApi.createRetro({
       teamId,
       channelId,
@@ -77,6 +83,7 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
       throw new Error('Retro API returned an invalid retro');
     }
 
+    stage = 'posting the retro announcement';
     await client.chat.postMessage({
       channel: channelId,
       ...createRetroAnnouncement({
@@ -88,8 +95,9 @@ const prepareRetroViewCallback = async ({ ack, body, client, logger, retroApi })
         styleValue: style,
       }),
     });
+    logger.info?.(`Retro ${retro.id} prepared successfully`);
   } catch (error) {
-    logger.error(error);
+    logger.error?.(`Retro preparation failed during ${stage}`, error);
     const channelId = body.view.state.values.retro_channel?.value?.selected_conversation;
     if (channelId) {
       await notifyUserEphemerally({

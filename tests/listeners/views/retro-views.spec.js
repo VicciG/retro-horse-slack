@@ -8,7 +8,9 @@ const prepareView = (teamId = 'T123') => ({
     values: {
       retro_channel: { value: { selected_conversation: 'C123' } },
       retro_date: { value: { selected_date: '2026-12-18' } },
-      retro_style: { value: { selected_option: { value: 'liked-learned-lacked' } } },
+      retro_style: {
+        value: { selected_option: { value: 'liked-learned-lacked-longed' } },
+      },
       retro_theme: { value: { selected_option: { value: 'christmas' } } },
     },
   },
@@ -152,7 +154,26 @@ describe('retro view callbacks', () => {
       retroApi,
     });
 
-    assert.match(fakeLogger.error.mock.calls[0].arguments[0].message, /must be invited/);
+    assert.match(fakeLogger.error.mock.calls[0].arguments[0], /finding or creating the team Canvas/);
+    assert.match(fakeLogger.error.mock.calls[0].arguments[1].message, /must be invited/);
     assert.equal(fakeLogger.error.mock.callCount(), 2);
+  });
+
+  it('logs the failing preparation stage when the backend cannot create the retro', async () => {
+    const retroApi = {
+      createRetro: mock.fn(async () => {
+        throw new Error('backend unavailable');
+      }),
+    };
+
+    await prepareRetroViewCallback({
+      ack: fakeAck,
+      body: { team: { id: 'T123' }, user: { id: 'U123' }, view: prepareView() },
+      client: fakeClient,
+      logger: fakeLogger,
+      retroApi,
+    });
+
+    assert.match(fakeLogger.error.mock.calls[0].arguments[0], /creating the retro in the backend/);
   });
 });

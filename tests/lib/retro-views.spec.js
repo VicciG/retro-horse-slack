@@ -8,7 +8,7 @@ describe('retro views', () => {
 
     assert.equal(view.callback_id, 'retro_prepare_view');
     assert.equal(view.blocks[0].element.initial_conversation, 'C123');
-    assert.equal(view.blocks[2].element.initial_option.value, 'liked-learned-lacked');
+    assert.equal(view.blocks[2].element.initial_option.value, 'liked-learned-lacked-longed');
     assert.equal(view.blocks.length, 4);
     assert.equal(JSON.parse(view.private_metadata).sourceTeamId, 'T123');
   });
@@ -17,12 +17,12 @@ describe('retro views', () => {
     const view = createSubmitCardView({
       retroId: 'retro-1',
       channelId: 'C123',
-      style: 'liked-learned-lacked',
+      style: 'liked-learned-lacked-longed',
     });
 
     assert.deepEqual(
       view.blocks[0].element.options.map((option) => option.value),
-      ['liked', 'learned', 'lacked'],
+      ['liked', 'learned', 'lacked', 'longed', 'shout-outs'],
     );
     assert.equal(JSON.parse(view.private_metadata).retroId, 'retro-1');
   });
@@ -31,12 +31,12 @@ describe('retro views', () => {
     const view = createSubmitCardView({
       retroId: 'retro-1',
       channelId: 'C123',
-      style: 'Liked / Learned / Lacked',
+      style: 'Liked, Learned, Lacked, Longed for',
     });
 
     assert.deepEqual(
       view.blocks[0].element.options.map((option) => option.value),
-      ['liked', 'learned', 'lacked'],
+      ['liked', 'learned', 'lacked', 'longed', 'shout-outs'],
     );
   });
 });
